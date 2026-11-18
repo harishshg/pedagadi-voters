@@ -1,8 +1,8 @@
-const CACHE = 'pv-v91';
+const CACHE = 'pv-v92';   // only caches starting with 'pv-' are Pedagadi's; other apps on this site (jpp- = JP Palem) are left alone
 const PHOTO_CACHE = 'pv-photos'; // kept across app updates
 const SHELL = ['./', 'index.html', 'style.css?v=76', 'app.js?v=86', 'data.js?v=57', 'manifest.json', 'icon.svg', 'icon-192.png', 'qr.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== PHOTO_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('pv-') && k !== CACHE && k !== PHOTO_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
